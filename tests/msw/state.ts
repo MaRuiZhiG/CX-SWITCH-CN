@@ -1,5 +1,11 @@
 import type { AppId } from "@/lib/api/types";
 import type {
+  ChineseProvider,
+  ChineseProviderActivationStatus,
+  ChineseProviderFailoverBinding,
+  ChineseProviderProxyBinding,
+} from "@/lib/types/chinese-provider";
+import type {
   McpServer,
   Provider,
   SessionMessage,
@@ -192,6 +198,49 @@ let mcpConfigs: McpConfigState = {
   hermes: {},
 };
 
+const createDefaultChineseProviders = (): ChineseProvider[] => [
+  {
+    id: "cn-deepseek-1",
+    name: "DeepSeek 主路由",
+    type: "deepseek",
+    baseUrl: "https://api.deepseek.com",
+    models: ["deepseek-chat", "deepseek-reasoner"],
+    defaultModel: "deepseek-chat",
+    status: "active",
+    isEnabled: true,
+    priority: 1,
+    createdAt: "2026-05-30T12:00:00.000Z",
+    updatedAt: "2026-05-30T12:10:00.000Z",
+    lastTestedAt: "2026-05-30T12:10:00.000Z",
+    lastTestLatencyMs: 420,
+  },
+];
+
+let chineseProvidersState = createDefaultChineseProviders();
+let chineseProxyBindingsState: ChineseProviderProxyBinding[] = [
+  {
+    providerId: "cn-deepseek-1",
+    appType: "claude",
+    proxyProviderId: "cn-claude-cn-deepseek-1",
+    proxyProviderName: "DeepSeek -> Claude",
+    syncedAt: "2026-05-30T12:11:00.000Z",
+  },
+];
+let chineseActivationState: Record<string, ChineseProviderActivationStatus> = {
+  "cn-deepseek-1:claude": {
+    providerId: "cn-deepseek-1",
+    appType: "claude",
+    proxyProviderId: "cn-claude-cn-deepseek-1",
+    proxyProviderName: "DeepSeek -> Claude",
+    isSynced: true,
+    isCurrent: true,
+    isProxyRunning: true,
+    isTakeoverEnabled: true,
+    activated: true,
+  },
+};
+let chineseFailoverBindingsState: ChineseProviderFailoverBinding[] = [];
+
 const cloneProviders = (value: ProvidersByApp) =>
   JSON.parse(JSON.stringify(value)) as ProvidersByApp;
 
@@ -259,6 +308,30 @@ export const resetProviderState = () => {
     openclaw: {},
     hermes: {},
   };
+  chineseProvidersState = createDefaultChineseProviders();
+  chineseProxyBindingsState = [
+    {
+      providerId: "cn-deepseek-1",
+      appType: "claude",
+      proxyProviderId: "cn-claude-cn-deepseek-1",
+      proxyProviderName: "DeepSeek -> Claude",
+      syncedAt: "2026-05-30T12:11:00.000Z",
+    },
+  ];
+  chineseActivationState = {
+    "cn-deepseek-1:claude": {
+      providerId: "cn-deepseek-1",
+      appType: "claude",
+      proxyProviderId: "cn-claude-cn-deepseek-1",
+      proxyProviderName: "DeepSeek -> Claude",
+      isSynced: true,
+      isCurrent: true,
+      isProxyRunning: true,
+      isTakeoverEnabled: true,
+      activated: true,
+    },
+  };
+  chineseFailoverBindingsState = [];
 };
 
 export const getProviders = (appType: AppId) =>
@@ -438,4 +511,48 @@ export const setSessionFixtures = (
     string,
     SessionMessage[]
   >;
+};
+
+export const listChineseProviders = () =>
+  JSON.parse(JSON.stringify(chineseProvidersState)) as ChineseProvider[];
+
+export const addChineseProvider = (provider: ChineseProvider) => {
+  chineseProvidersState = [...chineseProvidersState, provider].sort(
+    (a, b) => a.priority - b.priority,
+  );
+};
+
+export const getChineseProvider = (providerId: string) =>
+  chineseProvidersState.find((provider) => provider.id === providerId);
+
+export const listChineseProviderProxyBindings = () =>
+  JSON.parse(JSON.stringify(chineseProxyBindingsState)) as ChineseProviderProxyBinding[];
+
+export const listChineseProviderFailoverBindings = () =>
+  JSON.parse(JSON.stringify(chineseFailoverBindingsState)) as ChineseProviderFailoverBinding[];
+
+export const getChineseActivationStatus = (
+  providerId: string,
+  appType: "claude" | "codex",
+) => chineseActivationState[`${providerId}:${appType}`];
+
+export const setChineseActivationStatus = (
+  status: ChineseProviderActivationStatus,
+) => {
+  chineseActivationState[`${status.providerId}:${status.appType}`] = status;
+};
+
+export const setChineseProxyBinding = (
+  binding: ChineseProviderProxyBinding,
+) => {
+  chineseProxyBindingsState = [
+    ...chineseProxyBindingsState.filter(
+      (item) =>
+        !(
+          item.providerId === binding.providerId &&
+          item.appType === binding.appType
+        ),
+    ),
+    binding,
+  ];
 };

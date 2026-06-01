@@ -79,6 +79,7 @@ import { UniversalProviderPanel } from "@/components/universal";
 import { McpIcon } from "@/components/BrandIcons";
 import { Button } from "@/components/ui/button";
 import { SessionManagerPage } from "@/components/sessions/SessionManagerPage";
+import { CXSwitchCnPage, CXSwitchCnShell } from "@/components/cx-switch-cn";
 import {
   useDisableCurrentOmo,
   useDisableCurrentOmoSlim,
@@ -92,6 +93,7 @@ import HermesMemoryPanel from "@/components/hermes/HermesMemoryPanel";
 
 type View =
   | "providers"
+  | "cxSwitchCn"
   | "settings"
   | "prompts"
   | "skills"
@@ -115,7 +117,7 @@ interface WebDavSyncStatusUpdatedPayload {
 const DEFAULT_DRAG_BAR_HEIGHT = isWindows() || isLinux() ? 0 : 28; // px
 const HEADER_HEIGHT = 64; // px
 
-const STORAGE_KEY = "cc-switch-last-app";
+const STORAGE_KEY = "cx-switch-cn-last-app";
 const VALID_APPS: AppId[] = [
   "claude",
   "claude-desktop",
@@ -134,9 +136,10 @@ const getInitialApp = (): AppId => {
   return "claude";
 };
 
-const VIEW_STORAGE_KEY = "cc-switch-last-view";
+const VIEW_STORAGE_KEY = "cx-switch-cn-last-view";
 const VALID_VIEWS: View[] = [
   "providers",
+  "cxSwitchCn",
   "settings",
   "prompts",
   "skills",
@@ -157,7 +160,20 @@ const getInitialView = (): View => {
   if (saved && VALID_VIEWS.includes(saved)) {
     return saved;
   }
-  return "providers";
+  return "cxSwitchCn";
+};
+
+const getAppWindow = () => {
+  if (
+    typeof window === "undefined" ||
+    !("__TAURI_INTERNALS__" in window) ||
+    !(window as Window & { __TAURI_INTERNALS__?: { metadata?: unknown } })
+      .__TAURI_INTERNALS__?.metadata
+  ) {
+    return null;
+  }
+
+  return getCurrentWindow();
 };
 
 function App() {
@@ -219,7 +235,7 @@ function App() {
       sharedFeatureApp !== "gemini" &&
       sharedFeatureApp !== "hermes"
     ) {
-      setCurrentView("providers");
+      setCurrentView("cxSwitchCn");
     }
   }, [sharedFeatureApp, currentView]);
 
@@ -458,7 +474,10 @@ function App() {
 
     const setupWindowStateSync = async () => {
       try {
-        const currentWindow = getCurrentWindow();
+        const currentWindow = getAppWindow();
+        if (!currentWindow) {
+          return;
+        }
         const syncWindowMaximizedState = async () => {
           const maximized = await currentWindow.isMaximized();
           if (active) {
@@ -488,7 +507,11 @@ function App() {
 
     const syncWindowDecorations = async () => {
       try {
-        await getCurrentWindow().setDecorations(!useAppWindowControls);
+        const currentWindow = getAppWindow();
+        if (!currentWindow) {
+          return;
+        }
+        await currentWindow.setDecorations(!useAppWindowControls);
       } catch (error) {
         console.error("[App] Failed to update window decorations", error);
       }
@@ -868,7 +891,11 @@ function App() {
 
   const handleWindowMinimize = async () => {
     try {
-      await getCurrentWindow().minimize();
+      const currentWindow = getAppWindow();
+      if (!currentWindow) {
+        return;
+      }
+      await currentWindow.minimize();
     } catch (error) {
       console.error("[App] Failed to minimize window", error);
       notifyWindowControlError(error);
@@ -877,7 +904,10 @@ function App() {
 
   const handleWindowToggleMaximize = async () => {
     try {
-      const currentWindow = getCurrentWindow();
+      const currentWindow = getAppWindow();
+      if (!currentWindow) {
+        return;
+      }
       await currentWindow.toggleMaximize();
       setIsWindowMaximized(await currentWindow.isMaximized());
     } catch (error) {
@@ -888,7 +918,11 @@ function App() {
 
   const handleWindowClose = async () => {
     try {
-      await getCurrentWindow().close();
+      const currentWindow = getAppWindow();
+      if (!currentWindow) {
+        return;
+      }
+      await currentWindow.close();
     } catch (error) {
       console.error("[App] Failed to close window", error);
       notifyWindowControlError(error);
@@ -896,23 +930,99 @@ function App() {
   };
 
   const renderContent = () => {
+    const providersContent = (
+      <div className="px-6 flex flex-col flex-1 min-h-0 overflow-hidden">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden pb-12 px-1">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeApp}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="space-y-4"
+            >
+              <ProviderList
+                providers={providers}
+                currentProviderId={currentProviderId}
+                appId={activeApp}
+                isLoading={isLoading}
+                isProxyRunning={isProxyRunning}
+                isProxyTakeover={isProxyRunning && isCurrentAppTakeoverActive}
+                activeProviderId={activeProviderId}
+                onSwitch={switchProvider}
+                onEdit={(provider) => {
+                  setEditingProvider(provider);
+                }}
+                onDelete={(provider) =>
+                  setConfirmAction({ provider, action: "delete" })
+                }
+                onRemoveFromConfig={
+                  activeApp === "opencode" ||
+                  activeApp === "openclaw" ||
+                  activeApp === "hermes"
+                    ? (provider) =>
+                        setConfirmAction({ provider, action: "remove" })
+                    : undefined
+                }
+                onDisableOmo={
+                  activeApp === "opencode" ? handleDisableOmo : undefined
+                }
+                onDisableOmoSlim={
+                  activeApp === "opencode" ? handleDisableOmoSlim : undefined
+                }
+                onDuplicate={handleDuplicateProvider}
+                onConfigureUsage={setUsageProvider}
+                onOpenWebsite={handleOpenWebsite}
+                onOpenTerminal={
+                  activeApp === "claude" ? handleOpenTerminal : undefined
+                }
+                onCreate={() => setIsAddOpen(true)}
+                onSetAsDefault={
+                  activeApp === "openclaw"
+                    ? setAsDefaultModel
+                    : activeApp === "hermes"
+                      ? switchProvider
+                      : undefined
+                }
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    );
+
     const content = (() => {
       switch (currentView) {
         case "settings":
           return (
             <SettingsPage
               open={true}
-              onOpenChange={() => setCurrentView("providers")}
+              onOpenChange={() => setCurrentView("cxSwitchCn")}
               onImportSuccess={handleImportSuccess}
               defaultTab={settingsDefaultTab}
             />
+          );
+        case "cxSwitchCn":
+          return (
+            <CXSwitchCnShell
+              currentSection="home"
+              onOpenHome={() => setCurrentView("cxSwitchCn")}
+              onOpenProviders={() => setCurrentView("providers")}
+              onOpenSettings={() => {
+                setSettingsDefaultTab("general");
+                setCurrentView("settings");
+              }}
+            >
+              <CXSwitchCnPage />
+            </CXSwitchCnShell>
           );
         case "prompts":
           return (
             <PromptPanel
               ref={promptPanelRef}
               open={true}
-              onOpenChange={() => setCurrentView("providers")}
+              onOpenChange={() => setCurrentView("cxSwitchCn")}
               appId={sharedFeatureApp}
             />
           );
@@ -941,13 +1051,11 @@ function App() {
           return (
             <UnifiedMcpPanel
               ref={mcpPanelRef}
-              onOpenChange={() => setCurrentView("providers")}
+              onOpenChange={() => setCurrentView("cxSwitchCn")}
             />
           );
         case "agents":
-          return (
-            <AgentsPanel onOpenChange={() => setCurrentView("providers")} />
-          );
+          return <AgentsPanel onOpenChange={() => setCurrentView("cxSwitchCn")} />;
         case "universal":
           return (
             <div className="px-6 pt-4">
@@ -970,72 +1078,22 @@ function App() {
           return <ToolsPanel />;
         case "openclawAgents":
           return <AgentsDefaultsPanel />;
-        default:
+        case "providers":
           return (
-            <div className="px-6 flex flex-col flex-1 min-h-0 overflow-hidden">
-              <div className="flex-1 overflow-y-auto overflow-x-hidden pb-12 px-1">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeApp}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                    className="space-y-4"
-                  >
-                    <ProviderList
-                      providers={providers}
-                      currentProviderId={currentProviderId}
-                      appId={activeApp}
-                      isLoading={isLoading}
-                      isProxyRunning={isProxyRunning}
-                      isProxyTakeover={
-                        isProxyRunning && isCurrentAppTakeoverActive
-                      }
-                      activeProviderId={activeProviderId}
-                      onSwitch={switchProvider}
-                      onEdit={(provider) => {
-                        setEditingProvider(provider);
-                      }}
-                      onDelete={(provider) =>
-                        setConfirmAction({ provider, action: "delete" })
-                      }
-                      onRemoveFromConfig={
-                        activeApp === "opencode" ||
-                        activeApp === "openclaw" ||
-                        activeApp === "hermes"
-                          ? (provider) =>
-                              setConfirmAction({ provider, action: "remove" })
-                          : undefined
-                      }
-                      onDisableOmo={
-                        activeApp === "opencode" ? handleDisableOmo : undefined
-                      }
-                      onDisableOmoSlim={
-                        activeApp === "opencode"
-                          ? handleDisableOmoSlim
-                          : undefined
-                      }
-                      onDuplicate={handleDuplicateProvider}
-                      onConfigureUsage={setUsageProvider}
-                      onOpenWebsite={handleOpenWebsite}
-                      onOpenTerminal={
-                        activeApp === "claude" ? handleOpenTerminal : undefined
-                      }
-                      onCreate={() => setIsAddOpen(true)}
-                      onSetAsDefault={
-                        activeApp === "openclaw"
-                          ? setAsDefaultModel
-                          : activeApp === "hermes"
-                            ? switchProvider
-                            : undefined
-                      }
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
+            <CXSwitchCnShell
+              currentSection="providers"
+              onOpenHome={() => setCurrentView("cxSwitchCn")}
+              onOpenProviders={() => setCurrentView("providers")}
+              onOpenSettings={() => {
+                setSettingsDefaultTab("general");
+                setCurrentView("settings");
+              }}
+            >
+              {providersContent}
+            </CXSwitchCnShell>
           );
+        default:
+          return providersContent;
       }
     })();
 
@@ -1155,7 +1213,7 @@ function App() {
             className="flex items-center gap-1"
             style={{ WebkitAppRegion: "no-drag" } as any}
           >
-            {currentView !== "providers" ? (
+            {currentView !== "cxSwitchCn" ? (
               <div className="flex items-center gap-2">
                 <Button
                   variant="outline"
@@ -1164,7 +1222,7 @@ function App() {
                     setCurrentView(
                       currentView === "skillsDiscovery"
                         ? "skills"
-                        : "providers",
+                        : "cxSwitchCn",
                     )
                   }
                   className="mr-2 rounded-lg"
@@ -1197,19 +1255,17 @@ function App() {
             ) : (
               <div className="flex items-center gap-2">
                 <div className="relative inline-flex items-center">
-                  <a
-                    href="https://ccswitch.io"
-                    target="_blank"
-                    rel="noreferrer"
+                  <span
                     className={cn(
-                      "text-xl font-semibold transition-colors",
+                      "text-xl font-semibold tracking-[-0.03em] transition-colors",
                       isProxyRunning && isCurrentAppTakeoverActive
-                        ? "text-emerald-500 hover:text-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-300"
-                        : "text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300",
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : "text-[#122E8A]",
                     )}
+                    data-testid="cx-switch-cn-app-brand"
                   >
-                    CC Switch
-                  </a>
+                    CX-SWITCH-CN
+                  </span>
                 </div>
                 <Button
                   variant="ghost"

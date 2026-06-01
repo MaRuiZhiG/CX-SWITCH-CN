@@ -1,6 +1,19 @@
 fn main() {
     tauri_build::build();
 
+    // Ensure Windows resource embedding reruns when app metadata or icon files change.
+    for path in [
+        "tauri.conf.json",
+        "tauri.windows.conf.json",
+        "icons/icon.ico",
+        "icons/icon.png",
+        "icons/32x32.png",
+        "icons/128x128.png",
+        "icons/128x128@2x.png",
+    ] {
+        println!("cargo:rerun-if-changed={path}");
+    }
+
     // Windows: Embed Common Controls v6 manifest for test binaries
     //
     // When running `cargo test`, the generated test executables don't include

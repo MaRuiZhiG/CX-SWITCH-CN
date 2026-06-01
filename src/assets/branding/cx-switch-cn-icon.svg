@@ -1,0 +1,42 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="96" y="96" width="832" height="832" rx="228" fill="#122E8A"/>
+  <rect x="154" y="154" width="716" height="716" rx="192" fill="url(#baseGlow)" fill-opacity="0.92"/>
+
+  <path
+    d="M356 370C356 342.386 378.386 320 406 320H430C457.614 320 480 342.386 480 370V394C480 421.614 457.614 444 430 444H406C378.386 444 356 421.614 356 394V370Z"
+    fill="#DCE8FF"
+  />
+  <path
+    d="M544 370C544 342.386 566.386 320 594 320H618C645.614 320 668 342.386 668 370V394C668 421.614 645.614 444 618 444H594C566.386 444 544 421.614 544 394V370Z"
+    fill="#DCE8FF"
+  />
+  <path
+    d="M356 630C356 602.386 378.386 580 406 580H430C457.614 580 480 602.386 480 630V654C480 681.614 457.614 704 430 704H406C378.386 704 356 681.614 356 654V630Z"
+    fill="#89A9FF"
+  />
+  <path
+    d="M544 630C544 602.386 566.386 580 594 580H618C645.614 580 668 602.386 668 630V654C668 681.614 645.614 704 618 704H594C566.386 704 544 681.614 544 654V630Z"
+    fill="#89A9FF"
+  />
+
+  <path d="M451 414L490 457" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M573 414L534 457" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M451 610L490 567" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M573 610L534 567" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+
+  <circle cx="512" cy="512" r="118" fill="#FFFFFF"/>
+  <path d="M512 438L586 512L512 586L438 512L512 438Z" fill="#122E8A"/>
+  <path d="M512 468L556 512L512 556L468 512L512 468Z" fill="#DCE8FF"/>
+
+  <circle cx="418" cy="382" r="18" fill="#122E8A"/>
+  <circle cx="606" cy="382" r="18" fill="#122E8A"/>
+  <circle cx="418" cy="642" r="18" fill="#FFFFFF"/>
+  <circle cx="606" cy="642" r="18" fill="#FFFFFF"/>
+
+  <defs>
+    <linearGradient id="baseGlow" x1="154" y1="154" x2="870" y2="870" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A46C7"/>
+      <stop offset="1" stop-color="#0F2877"/>
+    </linearGradient>
+  </defs>
+</svg>

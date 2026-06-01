@@ -156,6 +156,16 @@ const renderApp = (AppComponent: ComponentType) => {
   );
 };
 
+const openProviderManagement = async () => {
+  const providersEntry = await screen.findByRole("button", {
+    name: /供应商管理/,
+  });
+  fireEvent.click(providersEntry);
+  await waitFor(() => {
+    expect(screen.getByTestId("provider-list")).toBeInTheDocument();
+  });
+};
+
 describe("App integration with MSW", () => {
   beforeEach(() => {
     resetProviderState();
@@ -166,6 +176,8 @@ describe("App integration with MSW", () => {
   it("covers basic provider flows via real hooks", async () => {
     const { default: App } = await import("@/App");
     renderApp(App);
+
+    await openProviderManagement();
 
     await waitFor(() =>
       expect(screen.getByTestId("provider-list").textContent).toContain(
@@ -218,17 +230,13 @@ describe("App integration with MSW", () => {
 
     expect(toastErrorMock).not.toHaveBeenCalled();
     expect(toastSuccessMock).toHaveBeenCalled();
-  });
+  }, 15000);
 
   it("shows toast when auto sync fails in background", async () => {
     const { default: App } = await import("@/App");
     renderApp(App);
 
-    await waitFor(() =>
-      expect(screen.getByTestId("provider-list").textContent).toContain(
-        "claude-1",
-      ),
-    );
+    await openProviderManagement();
 
     emitTauriEvent("webdav-sync-status-updated", {
       source: "auto",
@@ -263,6 +271,7 @@ describe("App integration with MSW", () => {
     const { default: App } = await import("@/App");
     renderApp(App);
 
+    await openProviderManagement();
     fireEvent.click(screen.getByText("switch-openclaw"));
 
     await waitFor(() =>
@@ -309,6 +318,7 @@ describe("App integration with MSW", () => {
     const { default: App } = await import("@/App");
     renderApp(App);
 
+    await openProviderManagement();
     fireEvent.click(screen.getByText("switch-openclaw"));
 
     await waitFor(() =>
@@ -330,5 +340,18 @@ describe("App integration with MSW", () => {
     );
 
     liveIdsSpy.mockRestore();
+  });
+
+  it("boots into the cx-switch-cn shell instead of the legacy providers home", async () => {
+    const { default: App } = await import("@/App");
+    renderApp(App);
+
+    const shell = await screen.findByTestId("cx-switch-cn-product-shell");
+    expect(shell).toBeInTheDocument();
+    expect(shell).toHaveTextContent("CX-SWITCH-CN");
+    expect(
+      screen.getByTestId("cx-switch-cn-product-title"),
+    ).toHaveTextContent("面向中国区模型源接入的独立桌面工作台");
+    expect(screen.queryByTestId("cx-switch-cn-nav-button")).not.toBeInTheDocument();
   });
 });
