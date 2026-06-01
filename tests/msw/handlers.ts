@@ -1,17 +1,26 @@
 import { http, HttpResponse } from "msw";
 import type { AppId } from "@/lib/api/types";
+import type { ChineseProvider } from "@/lib/types/chinese-provider";
 import type { McpServer, Provider, Settings } from "@/types";
 import {
   addProvider,
+  addChineseProvider,
   deleteProvider,
   deleteSession,
+  getChineseActivationStatus,
+  getChineseProvider,
   getCurrentProviderId,
   getLiveProviderIds,
   getSessionMessages,
   getProviders,
+  listChineseProviderFailoverBindings,
+  listChineseProviderProxyBindings,
+  listChineseProviders,
   listProviders,
   listSessions,
   resetProviderState,
+  setChineseActivationStatus,
+  setChineseProxyBinding,
   setCurrentProviderId,
   updateProvider,
   updateSortOrder,
@@ -43,6 +52,126 @@ export const handlers = [
   http.post(`${TAURI_ENDPOINT}/get_migration_result`, () => success(false)),
   http.post(`${TAURI_ENDPOINT}/get_skills_migration_result`, () =>
     success(null),
+  ),
+  http.post(`${TAURI_ENDPOINT}/list_chinese_providers`, () =>
+    success(listChineseProviders()),
+  ),
+  http.post(`${TAURI_ENDPOINT}/get_chinese_provider`, async ({ request }) => {
+    const { providerId } = await withJson<{ providerId: string }>(request);
+    const provider = getChineseProvider(providerId);
+    if (!provider) {
+      return HttpResponse.json("Provider not found", { status: 404 });
+    }
+    return success(provider);
+  }),
+  http.post(`${TAURI_ENDPOINT}/add_chinese_provider`, async ({ request }) => {
+    const { config } = await withJson<{
+      config: {
+        name: string;
+        type: ChineseProvider["type"];
+        apiKey: string;
+        secretKey?: string;
+        baseUrl: string;
+        models: string[];
+        defaultModel: string;
+        region?: string;
+      };
+    }>(request);
+
+    const provider: ChineseProvider = {
+      id: `cn-${config.type}-${Date.now()}`,
+      name: config.name,
+      type: config.type,
+      baseUrl: config.baseUrl,
+      models: config.models,
+      defaultModel: config.defaultModel,
+      region: config.region,
+      status: "untested",
+      isEnabled: true,
+      priority: listChineseProviders().length + 1,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+
+    addChineseProvider(provider);
+    return success(provider);
+  }),
+  http.post(`${TAURI_ENDPOINT}/test_chinese_provider`, async ({ request }) => {
+    const { providerId } = await withJson<{ providerId: string }>(request);
+    const provider = getChineseProvider(providerId);
+    if (!provider) {
+      return HttpResponse.json("Provider not found", { status: 404 });
+    }
+    return success({
+      success: true,
+      latencyMs: 366,
+      model: provider.defaultModel,
+    });
+  }),
+  http.post(
+    `${TAURI_ENDPOINT}/list_chinese_provider_proxy_bindings`,
+    () => success(listChineseProviderProxyBindings()),
+  ),
+  http.post(
+    `${TAURI_ENDPOINT}/list_chinese_provider_failover_bindings`,
+    () => success(listChineseProviderFailoverBindings()),
+  ),
+  http.post(
+    `${TAURI_ENDPOINT}/activate_chinese_provider_proxy`,
+    async ({ request }) => {
+      const { providerId, appType } = await withJson<{
+        providerId: string;
+        appType: "claude" | "codex";
+      }>(request);
+      const provider = getChineseProvider(providerId);
+      if (!provider) {
+        return HttpResponse.json("Provider not found", { status: 404 });
+      }
+
+      const binding = {
+        providerId,
+        appType,
+        proxyProviderId: `cn-${appType}-${providerId}`,
+        proxyProviderName: `${provider.name} -> ${appType === "claude" ? "Claude" : "Codex"}`,
+        syncedAt: new Date().toISOString(),
+      };
+      setChineseProxyBinding(binding);
+
+      const status = {
+        providerId,
+        appType,
+        proxyProviderId: binding.proxyProviderId,
+        proxyProviderName: binding.proxyProviderName,
+        isSynced: true,
+        isCurrent: true,
+        isProxyRunning: true,
+        isTakeoverEnabled: true,
+        activated: true,
+      };
+      setChineseActivationStatus(status);
+      return success(status);
+    },
+  ),
+  http.post(
+    `${TAURI_ENDPOINT}/get_chinese_provider_activation_status`,
+    async ({ request }) => {
+      const { providerId, appType } = await withJson<{
+        providerId: string;
+        appType: "claude" | "codex";
+      }>(request);
+      return success(
+        getChineseActivationStatus(providerId, appType) ?? {
+          providerId,
+          appType,
+          proxyProviderId: `cn-${appType}-${providerId}`,
+          isSynced: false,
+          isCurrent: false,
+          isProxyRunning: false,
+          isTakeoverEnabled: false,
+          activated: false,
+        },
+      );
+    },
   ),
   http.post(`${TAURI_ENDPOINT}/get_providers`, async ({ request }) => {
     const { app } = await withJson<{ app: AppId }>(request);
@@ -167,7 +296,6 @@ export const handlers = [
     );
   }),
 
-  // MCP APIs
   http.post(`${TAURI_ENDPOINT}/get_mcp_config`, async ({ request }) => {
     const { app } = await withJson<{ app: AppId }>(request);
     return success(getMcpConfig(app));
@@ -306,12 +434,10 @@ export const handlers = [
     success("/mock/export-settings.json"),
   ),
 
-  // Sync current providers live (no-op success)
   http.post(`${TAURI_ENDPOINT}/sync_current_providers_live`, () =>
     success({ success: true }),
   ),
 
-  // Proxy status (for SettingsPage / ProxyPanel hooks)
   http.post(`${TAURI_ENDPOINT}/get_proxy_status`, () =>
     success({
       running: false,
@@ -342,7 +468,6 @@ export const handlers = [
 
   http.post(`${TAURI_ENDPOINT}/is_live_takeover_active`, () => success(false)),
 
-  // Failover / circuit breaker defaults
   http.post(`${TAURI_ENDPOINT}/get_failover_queue`, () => success([])),
   http.post(`${TAURI_ENDPOINT}/get_available_providers_for_failover`, () =>
     success([]),

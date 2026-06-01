@@ -70,7 +70,7 @@ pub struct TrayAppSection {
 
 /// Auto 菜单项后缀
 pub const AUTO_SUFFIX: &str = "auto";
-pub const TRAY_ID: &str = "cc-switch";
+pub const TRAY_ID: &str = "cx-switch-cn";
 
 pub const TRAY_SECTIONS: [TrayAppSection; 3] = [
     TrayAppSection {
@@ -936,6 +936,13 @@ mod tests {
         assert!(s.contains("p5%"), "expected p5% in {s}");
         assert!(s.contains("f42%"), "expected f42% in {s}");
         assert!(s.contains("l80%"), "expected l80% in {s}");
+    }
+
+    #[test]
+    fn tray_id_uses_cx_switch_cn_identity() {
+        assert_eq!(TRAY_ID, "cx-switch-cn");
+        assert_ne!(TRAY_ID, "cc-switch");
+        assert_ne!(TRAY_ID, "main");
     }
 
     #[test]

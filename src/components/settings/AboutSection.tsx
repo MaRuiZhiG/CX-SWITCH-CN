@@ -26,6 +26,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import { settingsApi } from "@/lib/api";
 import { useUpdate } from "@/contexts/UpdateContext";
 import { relaunchApp } from "@/lib/updater";
+import { getReleaseNotesUrl, isAppUpdateEnabled } from "@/lib/updateConfig";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 import appIcon from "@/assets/icons/app-icon.png";
@@ -113,6 +114,7 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
     Record<string, WslShellPreference>
   >({});
   const [loadingTools, setLoadingTools] = useState<Record<string, boolean>>({});
+  const appUpdateEnabled = isAppUpdateEnabled();
 
   const refreshToolVersions = useCallback(
     async (
@@ -234,23 +236,15 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
 
   const handleOpenReleaseNotes = useCallback(async () => {
     try {
-      const targetVersion = updateInfo?.availableVersion ?? version ?? "";
-      const displayVersion = targetVersion.startsWith("v")
-        ? targetVersion
-        : targetVersion
-          ? `v${targetVersion}`
-          : "";
-
-      if (!displayVersion) {
-        await settingsApi.openExternal(
-          "https://github.com/farion1231/cc-switch/releases",
-        );
+      const releaseNotesUrl = getReleaseNotesUrl(
+        updateInfo?.availableVersion ?? version,
+      );
+      if (!releaseNotesUrl) {
+        toast.message("当前独立版尚未配置应用内更新源");
         return;
       }
 
-      await settingsApi.openExternal(
-        `https://github.com/farion1231/cc-switch/releases/tag/${displayVersion}`,
-      );
+      await settingsApi.openExternal(releaseNotesUrl);
     } catch (error) {
       console.error("[AboutSection] Failed to open release notes", error);
       toast.error(t("settings.openReleaseNotesFailed"));
@@ -260,6 +254,10 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
   const handleCheckUpdate = useCallback(async () => {
     if (hasUpdate && updateHandle) {
       if (isPortable) {
+        if (!appUpdateEnabled) {
+          toast.message("当前独立版尚未配置应用内更新源");
+          return;
+        }
         try {
           await settingsApi.checkUpdates();
         } catch (error) {
@@ -276,13 +274,15 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
       } catch (error) {
         console.error("[AboutSection] Update failed", error);
         toast.error(t("settings.updateFailed"));
-        try {
-          await settingsApi.checkUpdates();
-        } catch (fallbackError) {
-          console.error(
-            "[AboutSection] Failed to open fallback updater",
-            fallbackError,
-          );
+        if (appUpdateEnabled) {
+          try {
+            await settingsApi.checkUpdates();
+          } catch (fallbackError) {
+            console.error(
+              "[AboutSection] Failed to open fallback updater",
+              fallbackError,
+            );
+          }
         }
       } finally {
         setIsDownloading(false);
@@ -291,6 +291,10 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
     }
 
     try {
+      if (!appUpdateEnabled) {
+        toast.message("当前独立版尚未配置应用内更新源");
+        return;
+      }
       const available = await checkUpdate();
       if (!available) {
         toast.success(t("settings.upToDate"), { closeButton: true });
@@ -299,7 +303,15 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
       console.error("[AboutSection] Check update failed", error);
       toast.error(t("settings.checkUpdateFailed"));
     }
-  }, [checkUpdate, hasUpdate, isPortable, resetDismiss, t, updateHandle]);
+  }, [
+    appUpdateEnabled,
+    checkUpdate,
+    hasUpdate,
+    isPortable,
+    resetDismiss,
+    t,
+    updateHandle,
+  ]);
 
   const handleCopyInstallCommands = useCallback(async () => {
     try {
@@ -336,9 +348,9 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <img src={appIcon} alt="CC Switch" className="h-5 w-5" />
+              <img src={appIcon} alt="CX-SWITCH-CN" className="h-5 w-5" />
               <h4 className="text-lg font-semibold text-foreground">
-                CC Switch
+                CX-SWITCH-CN
               </h4>
             </div>
             <div className="flex items-center gap-2">
@@ -391,6 +403,7 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
               variant="outline"
               size="sm"
               onClick={handleOpenReleaseNotes}
+              disabled={!appUpdateEnabled}
               className="h-8 gap-1.5 text-xs"
             >
               <ExternalLink className="h-3.5 w-3.5" />
@@ -400,7 +413,7 @@ export function AboutSection({ isPortable }: AboutSectionProps) {
               type="button"
               size="sm"
               onClick={handleCheckUpdate}
-              disabled={isChecking || isDownloading}
+              disabled={!appUpdateEnabled || isChecking || isDownloading}
               className="h-8 gap-1.5 text-xs"
             >
               {isDownloading ? (
