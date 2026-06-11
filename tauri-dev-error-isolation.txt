@@ -1,0 +1,781 @@
+     Running BeforeDevCommand (`pnpm run dev:renderer`)
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info Watching G:\CX\CX-SWITCH-CN\.worktrees\cx-switch-cn-isolation\src-tauri for changes...
+[1m[92m   Compiling[0m cc-switch v3.15.0 (G:\CX\CX-SWITCH-CN\.worktrees\cx-switch-cn-isolation\src-tauri)
+[1m[96m    Building[0m [=======================> ] 627/630: cc-swit…[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: unused import: `std::io::Write`[0m
+ [1m[96m--> [0msrc\settings.rs:3:5
+  [1m[96m|[0m
+[1m[96m3[0m [1m[96m|[0m use std::io::Write;
+  [1m[96m|[0m     [1m[93m^^^^^^^^^^^^^^[0m
+  [1m[96m|[0m
+  [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: constant `VALID_TOOLS` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:111:7
+    [1m[96m|[0m
+[1m[96m111[0m [1m[96m|[0m const VALID_TOOLS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+    [1m[96m|[0m       [1m[93m^^^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[93mwarning[0m[1m[97m: function `tool_env_type_and_wsl_distro` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:124:4
+    [1m[96m|[0m
+[1m[96m124[0m [1m[96m|[0m fn tool_env_type_and_wsl_distro(tool: &str) -> (String, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `get_single_tool_version_impl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:189:10
+    [1m[96m|[0m
+[1m[96m189[0m [1m[96m|[0m async fn get_single_tool_version_impl(
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `fetch_npm_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:237:10
+    [1m[96m|[0m
+[1m[96m237[0m [1m[96m|[0m async fn fetch_npm_latest_version(client: &reqwest::Client, package: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `fetch_github_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:255:10
+    [1m[96m|[0m
+[1m[96m255[0m [1m[96m|[0m async fn fetch_github_latest_version(client: &reqwest::Client, repo: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: static `VERSION_RE` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:278:8
+    [1m[96m|[0m
+[1m[96m278[0m [1m[96m|[0m static VERSION_RE: Lazy<Regex> =
+    [1m[96m|[0m        [1m[93m^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `extract_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:282:4
+    [1m[96m|[0m
+[1m[96m282[0m [1m[96m|[0m fn extract_version(raw: &str) -> String {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `try_get_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:290:4
+    [1m[96m|[0m
+[1m[96m290[0m [1m[96m|[0m fn try_get_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_wsl_distro_name` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:344:4
+    [1m[96m|[0m
+[1m[96m344[0m [1m[96m|[0m fn is_valid_wsl_distro_name(name: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:353:4
+    [1m[96m|[0m
+[1m[96m353[0m [1m[96m|[0m fn is_valid_shell(shell: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_shell_flag` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:362:4
+    [1m[96m|[0m
+[1m[96m362[0m [1m[96m|[0m fn is_valid_shell_flag(flag: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `default_flag_for_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:367:4
+    [1m[96m|[0m
+[1m[96m367[0m [1m[96m|[0m fn default_flag_for_shell(shell: &str) -> &'static str {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `try_get_version_wsl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:376:4
+    [1m[96m|[0m
+[1m[96m376[0m [1m[96m|[0m fn try_get_version_wsl(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `push_unique_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:488:4
+    [1m[96m|[0m
+[1m[96m488[0m [1m[96m|[0m fn push_unique_path(paths: &mut Vec<std::path::PathBuf>, path: std::path::PathBuf) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `push_env_single_dir` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:498:4
+    [1m[96m|[0m
+[1m[96m498[0m [1m[96m|[0m fn push_env_single_dir(paths: &mut Vec<std::path::PathBuf>, value: Option<std::ffi::OsString>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `extend_from_path_list` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:504:4
+    [1m[96m|[0m
+[1m[96m504[0m [1m[96m|[0m fn extend_from_path_list(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `opencode_extra_search_paths` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:524:4
+    [1m[96m|[0m
+[1m[96m524[0m [1m[96m|[0m fn opencode_extra_search_paths(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `tool_executable_candidates` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:547:4
+    [1m[96m|[0m
+[1m[96m547[0m [1m[96m|[0m fn tool_executable_candidates(tool: &str, dir: &Path) -> Vec<std::path::PathBuf> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `scan_cli_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:564:4
+    [1m[96m|[0m
+[1m[96m564[0m [1m[96m|[0m fn scan_cli_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `wsl_distro_for_tool` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:695:4
+    [1m[96m|[0m
+[1m[96m695[0m [1m[96m|[0m fn wsl_distro_for_tool(tool: &str) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `wsl_distro_from_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:710:4
+    [1m[96m|[0m
+[1m[96m710[0m [1m[96m|[0m fn wsl_distro_from_path(path: &Path) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `build_shell_cd_command` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1317:4
+     [1m[96m|[0m
+[1m[96m1317[0m [1m[96m|[0m fn build_shell_cd_command(cwd: Option<&Path>) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m[1m[97m: function `shell_single_quote` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1327:4
+     [1m[96m|[0m
+[1m[96m1327[0m [1m[96m|[0m fn shell_single_quote(value: &str) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cc-swit…                                                            [1m[93mwarning[0m: `cc-switch` (lib) generated 24 warnings
+[1m[96m    Building[0m [=======================> ] 629/630: cc-swit…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 36.87s
+[1m[92m     Running[0m `target\debug\cc-switch.exe`
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+        Info File src-tauri\Cargo.toml changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info File src-tauri\tauri.windows.conf.json changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info File src-tauri\src\auto_launch.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+        Info File src-tauri\src\lib.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[92m   Compiling[0m cx-switch-cn v3.15.0 (G:\CX\CX-SWITCH-CN\.worktrees\cx-switch-cn-isolation\src-tauri)
+[1m[96m    Building[0m [=======================> ] 626/630: cx-swit…[1m[96m    Building[0m [=======================> ] 627/630: cx-swit…[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: unused import: `std::io::Write`[0m
+ [1m[96m--> [0msrc\settings.rs:3:5
+  [1m[96m|[0m
+[1m[96m3[0m [1m[96m|[0m use std::io::Write;
+  [1m[96m|[0m     [1m[93m^^^^^^^^^^^^^^[0m
+  [1m[96m|[0m
+  [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: constant `VALID_TOOLS` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:111:7
+    [1m[96m|[0m
+[1m[96m111[0m [1m[96m|[0m const VALID_TOOLS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+    [1m[96m|[0m       [1m[93m^^^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[93mwarning[0m[1m[97m: function `tool_env_type_and_wsl_distro` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:124:4
+    [1m[96m|[0m
+[1m[96m124[0m [1m[96m|[0m fn tool_env_type_and_wsl_distro(tool: &str) -> (String, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `get_single_tool_version_impl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:189:10
+    [1m[96m|[0m
+[1m[96m189[0m [1m[96m|[0m async fn get_single_tool_version_impl(
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `fetch_npm_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:237:10
+    [1m[96m|[0m
+[1m[96m237[0m [1m[96m|[0m async fn fetch_npm_latest_version(client: &reqwest::Client, package: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `fetch_github_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:255:10
+    [1m[96m|[0m
+[1m[96m255[0m [1m[96m|[0m async fn fetch_github_latest_version(client: &reqwest::Client, repo: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: static `VERSION_RE` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:278:8
+    [1m[96m|[0m
+[1m[96m278[0m [1m[96m|[0m static VERSION_RE: Lazy<Regex> =
+    [1m[96m|[0m        [1m[93m^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `extract_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:282:4
+    [1m[96m|[0m
+[1m[96m282[0m [1m[96m|[0m fn extract_version(raw: &str) -> String {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `try_get_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:290:4
+    [1m[96m|[0m
+[1m[96m290[0m [1m[96m|[0m fn try_get_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_wsl_distro_name` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:344:4
+    [1m[96m|[0m
+[1m[96m344[0m [1m[96m|[0m fn is_valid_wsl_distro_name(name: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:353:4
+    [1m[96m|[0m
+[1m[96m353[0m [1m[96m|[0m fn is_valid_shell(shell: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_shell_flag` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:362:4
+    [1m[96m|[0m
+[1m[96m362[0m [1m[96m|[0m fn is_valid_shell_flag(flag: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `default_flag_for_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:367:4
+    [1m[96m|[0m
+[1m[96m367[0m [1m[96m|[0m fn default_flag_for_shell(shell: &str) -> &'static str {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `try_get_version_wsl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:376:4
+    [1m[96m|[0m
+[1m[96m376[0m [1m[96m|[0m fn try_get_version_wsl(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `push_unique_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:488:4
+    [1m[96m|[0m
+[1m[96m488[0m [1m[96m|[0m fn push_unique_path(paths: &mut Vec<std::path::PathBuf>, path: std::path::PathBuf) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `push_env_single_dir` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:498:4
+    [1m[96m|[0m
+[1m[96m498[0m [1m[96m|[0m fn push_env_single_dir(paths: &mut Vec<std::path::PathBuf>, value: Option<std::ffi::OsString>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `extend_from_path_list` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:504:4
+    [1m[96m|[0m
+[1m[96m504[0m [1m[96m|[0m fn extend_from_path_list(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `opencode_extra_search_paths` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:524:4
+    [1m[96m|[0m
+[1m[96m524[0m [1m[96m|[0m fn opencode_extra_search_paths(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `tool_executable_candidates` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:547:4
+    [1m[96m|[0m
+[1m[96m547[0m [1m[96m|[0m fn tool_executable_candidates(tool: &str, dir: &Path) -> Vec<std::path::PathBuf> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `scan_cli_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:564:4
+    [1m[96m|[0m
+[1m[96m564[0m [1m[96m|[0m fn scan_cli_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `wsl_distro_for_tool` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:695:4
+    [1m[96m|[0m
+[1m[96m695[0m [1m[96m|[0m fn wsl_distro_for_tool(tool: &str) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `wsl_distro_from_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:710:4
+    [1m[96m|[0m
+[1m[96m710[0m [1m[96m|[0m fn wsl_distro_from_path(path: &Path) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `build_shell_cd_command` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1317:4
+     [1m[96m|[0m
+[1m[96m1317[0m [1m[96m|[0m fn build_shell_cd_command(cwd: Option<&Path>) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `shell_single_quote` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1327:4
+     [1m[96m|[0m
+[1m[96m1327[0m [1m[96m|[0m fn shell_single_quote(value: &str) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m: `cx-switch-cn` (lib) generated 24 warnings
+[1m[96m    Building[0m [=======================> ] 629/630: cx-swit…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 1m 53s
+[1m[92m     Running[0m `target\debug\cx-switch-cn.exe`
+        Info File src-tauri\src\settings.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[92m   Compiling[0m cx-switch-cn v3.15.0 (G:\CX\CX-SWITCH-CN\.worktrees\cx-switch-cn-isolation\src-tauri)
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: unused import: `std::io::Write`[0m
+ [1m[96m--> [0msrc\settings.rs:3:5
+  [1m[96m|[0m
+[1m[96m3[0m [1m[96m|[0m use std::io::Write;
+  [1m[96m|[0m     [1m[93m^^^^^^^^^^^^^^[0m
+  [1m[96m|[0m
+  [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: constant `VALID_TOOLS` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:111:7
+    [1m[96m|[0m
+[1m[96m111[0m [1m[96m|[0m const VALID_TOOLS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+    [1m[96m|[0m       [1m[93m^^^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[93mwarning[0m[1m[97m: function `tool_env_type_and_wsl_distro` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:124:4
+    [1m[96m|[0m
+[1m[96m124[0m [1m[96m|[0m fn tool_env_type_and_wsl_distro(tool: &str) -> (String, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `get_single_tool_version_impl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:189:10
+    [1m[96m|[0m
+[1m[96m189[0m [1m[96m|[0m async fn get_single_tool_version_impl(
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `fetch_npm_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:237:10
+    [1m[96m|[0m
+[1m[96m237[0m [1m[96m|[0m async fn fetch_npm_latest_version(client: &reqwest::Client, package: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `fetch_github_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:255:10
+    [1m[96m|[0m
+[1m[96m255[0m [1m[96m|[0m async fn fetch_github_latest_version(client: &reqwest::Client, repo: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: static `VERSION_RE` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:278:8
+    [1m[96m|[0m
+[1m[96m278[0m [1m[96m|[0m static VERSION_RE: Lazy<Regex> =
+    [1m[96m|[0m        [1m[93m^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `extract_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:282:4
+    [1m[96m|[0m
+[1m[96m282[0m [1m[96m|[0m fn extract_version(raw: &str) -> String {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `try_get_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:290:4
+    [1m[96m|[0m
+[1m[96m290[0m [1m[96m|[0m fn try_get_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_wsl_distro_name` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:344:4
+    [1m[96m|[0m
+[1m[96m344[0m [1m[96m|[0m fn is_valid_wsl_distro_name(name: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:353:4
+    [1m[96m|[0m
+[1m[96m353[0m [1m[96m|[0m fn is_valid_shell(shell: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_shell_flag` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:362:4
+    [1m[96m|[0m
+[1m[96m362[0m [1m[96m|[0m fn is_valid_shell_flag(flag: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `default_flag_for_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:367:4
+    [1m[96m|[0m
+[1m[96m367[0m [1m[96m|[0m fn default_flag_for_shell(shell: &str) -> &'static str {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `try_get_version_wsl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:376:4
+    [1m[96m|[0m
+[1m[96m376[0m [1m[96m|[0m fn try_get_version_wsl(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `push_unique_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:488:4
+    [1m[96m|[0m
+[1m[96m488[0m [1m[96m|[0m fn push_unique_path(paths: &mut Vec<std::path::PathBuf>, path: std::path::PathBuf) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `push_env_single_dir` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:498:4
+    [1m[96m|[0m
+[1m[96m498[0m [1m[96m|[0m fn push_env_single_dir(paths: &mut Vec<std::path::PathBuf>, value: Option<std::ffi::OsString>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `extend_from_path_list` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:504:4
+    [1m[96m|[0m
+[1m[96m504[0m [1m[96m|[0m fn extend_from_path_list(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `opencode_extra_search_paths` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:524:4
+    [1m[96m|[0m
+[1m[96m524[0m [1m[96m|[0m fn opencode_extra_search_paths(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `tool_executable_candidates` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:547:4
+    [1m[96m|[0m
+[1m[96m547[0m [1m[96m|[0m fn tool_executable_candidates(tool: &str, dir: &Path) -> Vec<std::path::PathBuf> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `scan_cli_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:564:4
+    [1m[96m|[0m
+[1m[96m564[0m [1m[96m|[0m fn scan_cli_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `wsl_distro_for_tool` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:695:4
+    [1m[96m|[0m
+[1m[96m695[0m [1m[96m|[0m fn wsl_distro_for_tool(tool: &str) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `wsl_distro_from_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:710:4
+    [1m[96m|[0m
+[1m[96m710[0m [1m[96m|[0m fn wsl_distro_from_path(path: &Path) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `build_shell_cd_command` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1317:4
+     [1m[96m|[0m
+[1m[96m1317[0m [1m[96m|[0m fn build_shell_cd_command(cwd: Option<&Path>) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `shell_single_quote` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1327:4
+     [1m[96m|[0m
+[1m[96m1327[0m [1m[96m|[0m fn shell_single_quote(value: &str) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m: `cx-switch-cn` (lib) generated 24 warnings
+[1m[96m    Building[0m [=======================> ] 629/630: cx-swit…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 29.87s
+[1m[92m     Running[0m `target\debug\cx-switch-cn.exe`
+        Info File src-tauri\src\settings.rs changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[92m   Compiling[0m cx-switch-cn v3.15.0 (G:\CX\CX-SWITCH-CN\.worktrees\cx-switch-cn-isolation\src-tauri)
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: unused import: `std::io::Write`[0m
+ [1m[96m--> [0msrc\settings.rs:3:5
+  [1m[96m|[0m
+[1m[96m3[0m [1m[96m|[0m use std::io::Write;
+  [1m[96m|[0m     [1m[93m^^^^^^^^^^^^^^[0m
+  [1m[96m|[0m
+  [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: constant `VALID_TOOLS` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:111:7
+    [1m[96m|[0m
+[1m[96m111[0m [1m[96m|[0m const VALID_TOOLS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+    [1m[96m|[0m       [1m[93m^^^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[93mwarning[0m[1m[97m: function `tool_env_type_and_wsl_distro` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:124:4
+    [1m[96m|[0m
+[1m[96m124[0m [1m[96m|[0m fn tool_env_type_and_wsl_distro(tool: &str) -> (String, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `get_single_tool_version_impl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:189:10
+    [1m[96m|[0m
+[1m[96m189[0m [1m[96m|[0m async fn get_single_tool_version_impl(
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `fetch_npm_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:237:10
+    [1m[96m|[0m
+[1m[96m237[0m [1m[96m|[0m async fn fetch_npm_latest_version(client: &reqwest::Client, package: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `fetch_github_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:255:10
+    [1m[96m|[0m
+[1m[96m255[0m [1m[96m|[0m async fn fetch_github_latest_version(client: &reqwest::Client, repo: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: static `VERSION_RE` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:278:8
+    [1m[96m|[0m
+[1m[96m278[0m [1m[96m|[0m static VERSION_RE: Lazy<Regex> =
+    [1m[96m|[0m        [1m[93m^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `extract_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:282:4
+    [1m[96m|[0m
+[1m[96m282[0m [1m[96m|[0m fn extract_version(raw: &str) -> String {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `try_get_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:290:4
+    [1m[96m|[0m
+[1m[96m290[0m [1m[96m|[0m fn try_get_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_wsl_distro_name` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:344:4
+    [1m[96m|[0m
+[1m[96m344[0m [1m[96m|[0m fn is_valid_wsl_distro_name(name: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:353:4
+    [1m[96m|[0m
+[1m[96m353[0m [1m[96m|[0m fn is_valid_shell(shell: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_shell_flag` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:362:4
+    [1m[96m|[0m
+[1m[96m362[0m [1m[96m|[0m fn is_valid_shell_flag(flag: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `default_flag_for_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:367:4
+    [1m[96m|[0m
+[1m[96m367[0m [1m[96m|[0m fn default_flag_for_shell(shell: &str) -> &'static str {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `try_get_version_wsl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:376:4
+    [1m[96m|[0m
+[1m[96m376[0m [1m[96m|[0m fn try_get_version_wsl(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `push_unique_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:488:4
+    [1m[96m|[0m
+[1m[96m488[0m [1m[96m|[0m fn push_unique_path(paths: &mut Vec<std::path::PathBuf>, path: std::path::PathBuf) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `push_env_single_dir` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:498:4
+    [1m[96m|[0m
+[1m[96m498[0m [1m[96m|[0m fn push_env_single_dir(paths: &mut Vec<std::path::PathBuf>, value: Option<std::ffi::OsString>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `extend_from_path_list` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:504:4
+    [1m[96m|[0m
+[1m[96m504[0m [1m[96m|[0m fn extend_from_path_list(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `opencode_extra_search_paths` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:524:4
+    [1m[96m|[0m
+[1m[96m524[0m [1m[96m|[0m fn opencode_extra_search_paths(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `tool_executable_candidates` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:547:4
+    [1m[96m|[0m
+[1m[96m547[0m [1m[96m|[0m fn tool_executable_candidates(tool: &str, dir: &Path) -> Vec<std::path::PathBuf> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `scan_cli_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:564:4
+    [1m[96m|[0m
+[1m[96m564[0m [1m[96m|[0m fn scan_cli_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `wsl_distro_for_tool` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:695:4
+    [1m[96m|[0m
+[1m[96m695[0m [1m[96m|[0m fn wsl_distro_for_tool(tool: &str) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `wsl_distro_from_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:710:4
+    [1m[96m|[0m
+[1m[96m710[0m [1m[96m|[0m fn wsl_distro_from_path(path: &Path) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `build_shell_cd_command` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1317:4
+     [1m[96m|[0m
+[1m[96m1317[0m [1m[96m|[0m fn build_shell_cd_command(cwd: Option<&Path>) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `shell_single_quote` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1327:4
+     [1m[96m|[0m
+[1m[96m1327[0m [1m[96m|[0m fn shell_single_quote(value: &str) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m: `cx-switch-cn` (lib) generated 24 warnings
+[1m[96m    Building[0m [=======================> ] 629/630: cx-swit…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 44.37s
+[1m[92m     Running[0m `target\debug\cx-switch-cn.exe`
+        Info File src-tauri\tauri.conf.json changed. Rebuilding application...
+     Running DevCommand (`cargo  run --no-default-features --color always --`)
+[1m[92m   Compiling[0m cx-switch-cn v3.15.0 (G:\CX\CX-SWITCH-CN\.worktrees\cx-switch-cn-isolation\src-tauri)
+[1m[96m    Building[0m [=======================> ] 627/630: cx-swit…[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: unused import: `std::io::Write`[0m
+ [1m[96m--> [0msrc\settings.rs:3:5
+  [1m[96m|[0m
+[1m[96m3[0m [1m[96m|[0m use std::io::Write;
+  [1m[96m|[0m     [1m[93m^^^^^^^^^^^^^^[0m
+  [1m[96m|[0m
+  [1m[96m= [0m[1m[97mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: constant `VALID_TOOLS` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:111:7
+    [1m[96m|[0m
+[1m[96m111[0m [1m[96m|[0m const VALID_TOOLS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+    [1m[96m|[0m       [1m[93m^^^^^^^^^^^[0m
+    [1m[96m|[0m
+    [1m[96m= [0m[1m[97mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[93mwarning[0m[1m[97m: function `tool_env_type_and_wsl_distro` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:124:4
+    [1m[96m|[0m
+[1m[96m124[0m [1m[96m|[0m fn tool_env_type_and_wsl_distro(tool: &str) -> (String, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `get_single_tool_version_impl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:189:10
+    [1m[96m|[0m
+[1m[96m189[0m [1m[96m|[0m async fn get_single_tool_version_impl(
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `fetch_npm_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:237:10
+    [1m[96m|[0m
+[1m[96m237[0m [1m[96m|[0m async fn fetch_npm_latest_version(client: &reqwest::Client, package: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `fetch_github_latest_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:255:10
+    [1m[96m|[0m
+[1m[96m255[0m [1m[96m|[0m async fn fetch_github_latest_version(client: &reqwest::Client, repo: &str) -> Option<String> {
+    [1m[96m|[0m          [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: static `VERSION_RE` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:278:8
+    [1m[96m|[0m
+[1m[96m278[0m [1m[96m|[0m static VERSION_RE: Lazy<Regex> =
+    [1m[96m|[0m        [1m[93m^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `extract_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:282:4
+    [1m[96m|[0m
+[1m[96m282[0m [1m[96m|[0m fn extract_version(raw: &str) -> String {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `try_get_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:290:4
+    [1m[96m|[0m
+[1m[96m290[0m [1m[96m|[0m fn try_get_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_wsl_distro_name` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:344:4
+    [1m[96m|[0m
+[1m[96m344[0m [1m[96m|[0m fn is_valid_wsl_distro_name(name: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `is_valid_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:353:4
+    [1m[96m|[0m
+[1m[96m353[0m [1m[96m|[0m fn is_valid_shell(shell: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `is_valid_shell_flag` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:362:4
+    [1m[96m|[0m
+[1m[96m362[0m [1m[96m|[0m fn is_valid_shell_flag(flag: &str) -> bool {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `default_flag_for_shell` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:367:4
+    [1m[96m|[0m
+[1m[96m367[0m [1m[96m|[0m fn default_flag_for_shell(shell: &str) -> &'static str {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `try_get_version_wsl` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:376:4
+    [1m[96m|[0m
+[1m[96m376[0m [1m[96m|[0m fn try_get_version_wsl(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `push_unique_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:488:4
+    [1m[96m|[0m
+[1m[96m488[0m [1m[96m|[0m fn push_unique_path(paths: &mut Vec<std::path::PathBuf>, path: std::path::PathBuf) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `push_env_single_dir` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:498:4
+    [1m[96m|[0m
+[1m[96m498[0m [1m[96m|[0m fn push_env_single_dir(paths: &mut Vec<std::path::PathBuf>, value: Option<std::ffi::OsString>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `extend_from_path_list` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:504:4
+    [1m[96m|[0m
+[1m[96m504[0m [1m[96m|[0m fn extend_from_path_list(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `opencode_extra_search_paths` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:524:4
+    [1m[96m|[0m
+[1m[96m524[0m [1m[96m|[0m fn opencode_extra_search_paths(
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `tool_executable_candidates` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:547:4
+    [1m[96m|[0m
+[1m[96m547[0m [1m[96m|[0m fn tool_executable_candidates(tool: &str, dir: &Path) -> Vec<std::path::PathBuf> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `scan_cli_version` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:564:4
+    [1m[96m|[0m
+[1m[96m564[0m [1m[96m|[0m fn scan_cli_version(tool: &str) -> (Option<String>, Option<String>) {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `wsl_distro_for_tool` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:695:4
+    [1m[96m|[0m
+[1m[96m695[0m [1m[96m|[0m fn wsl_distro_for_tool(tool: &str) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `wsl_distro_from_path` is never used[0m
+   [1m[96m--> [0msrc\commands\misc.rs:710:4
+    [1m[96m|[0m
+[1m[96m710[0m [1m[96m|[0m fn wsl_distro_from_path(path: &Path) -> Option<String> {
+    [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[93mwarning[0m[1m[97m: function `build_shell_cd_command` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1317:4
+     [1m[96m|[0m
+[1m[96m1317[0m [1m[96m|[0m fn build_shell_cd_command(cwd: Option<&Path>) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m[1m[97m: function `shell_single_quote` is never used[0m
+    [1m[96m--> [0msrc\commands\misc.rs:1327:4
+     [1m[96m|[0m
+[1m[96m1327[0m [1m[96m|[0m fn shell_single_quote(value: &str) -> String {
+     [1m[96m|[0m    [1m[93m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[96m    Building[0m [=======================> ] 628/630: cx-swit…                                                            [1m[93mwarning[0m: `cx-switch-cn` (lib) generated 24 warnings
+[1m[96m    Building[0m [=======================> ] 629/630: cx-swit…                                                            [1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 38.53s
+[1m[92m     Running[0m `target\debug\cx-switch-cn.exe`

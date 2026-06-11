@@ -29,7 +29,8 @@ use archive::{
 
 // ─── Protocol constants ──────────────────────────────────────
 
-const PROTOCOL_FORMAT: &str = "cc-switch-webdav-sync";
+const PROTOCOL_FORMAT: &str = "cx-switch-cn-webdav-sync";
+const LEGACY_PROTOCOL_FORMAT: &str = "cc-switch-webdav-sync";
 const PROTOCOL_VERSION: u32 = 2;
 const DB_COMPAT_VERSION: u32 = 6;
 const LEGACY_DB_COMPAT_VERSION: u32 = 5;
@@ -376,7 +377,12 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 fn detect_system_device_name() -> Option<String> {
-    let env_name = ["CC_SWITCH_DEVICE_NAME", "COMPUTERNAME", "HOSTNAME"]
+    let env_name = [
+        "CX_SWITCH_CN_DEVICE_NAME",
+        "CC_SWITCH_DEVICE_NAME",
+        "COMPUTERNAME",
+        "HOSTNAME",
+    ]
         .iter()
         .filter_map(|key| std::env::var(key).ok())
         .find_map(|value| normalize_device_name(&value));
@@ -428,7 +434,7 @@ fn effective_db_compat_version(manifest: &SyncManifest, layout: RemoteLayout) ->
 }
 
 fn validate_manifest_compat(manifest: &SyncManifest, layout: RemoteLayout) -> Result<(), AppError> {
-    if manifest.format != PROTOCOL_FORMAT {
+    if manifest.format != PROTOCOL_FORMAT && manifest.format != LEGACY_PROTOCOL_FORMAT {
         return Err(localized(
             "webdav.sync.manifest_format_incompatible",
             format!("远端 manifest 格式不兼容: {}", manifest.format),

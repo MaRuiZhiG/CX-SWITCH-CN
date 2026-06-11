@@ -100,6 +100,47 @@ pub fn get_app_config_path() -> PathBuf {
     get_app_config_dir().join("config.json")
 }
 
+pub const APP_DATABASE_FILENAME: &str = "cx-switch-cn.db";
+const LEGACY_CX_DATABASE_FILENAME: &str = "cc-switch.db";
+
+pub fn get_app_database_path() -> PathBuf {
+    get_app_config_dir().join(APP_DATABASE_FILENAME)
+}
+
+pub fn prepare_app_database_path() -> Result<PathBuf, AppError> {
+    let db_path = get_app_database_path();
+    let legacy_path = get_app_config_dir().join(LEGACY_CX_DATABASE_FILENAME);
+
+    if !db_path.exists() && legacy_path.exists() {
+        if let Some(parent) = db_path.parent() {
+            fs::create_dir_all(parent).map_err(|e| AppError::io(parent, e))?;
+        }
+
+        match fs::rename(&legacy_path, &db_path) {
+            Ok(()) => {}
+            Err(rename_err) => {
+                fs::copy(&legacy_path, &db_path).map_err(|copy_err| AppError::IoContext {
+                    context: format!(
+                        "migrate CX database name failed (rename: {rename_err}; copy {} -> {})",
+                        legacy_path.display(),
+                        db_path.display()
+                    ),
+                    source: copy_err,
+                })?;
+                fs::remove_file(&legacy_path).map_err(|remove_err| AppError::IoContext {
+                    context: format!(
+                        "remove legacy CX database after migration failed: {}",
+                        legacy_path.display()
+                    ),
+                    source: remove_err,
+                })?;
+            }
+        }
+    }
+
+    Ok(db_path)
+}
+
 /// 清理供应商名称，确保文件名安全
 #[allow(dead_code)]
 pub fn sanitize_provider_name(name: &str) -> String {
@@ -338,6 +379,46 @@ mod tests {
             serde_json::to_string(&sort_json_keys(&empty_arr)).unwrap(),
             "[]"
         );
+    }
+
+    #[test]
+    fn app_database_path_uses_cx_switch_cn_filename() {
+        let temp = tempfile::tempdir().expect("create temp home");
+        let old_home = std::env::var_os("CC_SWITCH_TEST_HOME");
+        std::env::set_var("CC_SWITCH_TEST_HOME", temp.path());
+
+        let db_path = get_app_database_path();
+
+        assert_eq!(db_path, temp.path().join(".cx-switch-cn").join("cx-switch-cn.db"));
+
+        match old_home {
+            Some(value) => std::env::set_var("CC_SWITCH_TEST_HOME", value),
+            None => std::env::remove_var("CC_SWITCH_TEST_HOME"),
+        }
+    }
+
+    #[test]
+    fn prepare_app_database_path_migrates_cx_legacy_database_name() {
+        let temp = tempfile::tempdir().expect("create temp home");
+        let old_home = std::env::var_os("CC_SWITCH_TEST_HOME");
+        std::env::set_var("CC_SWITCH_TEST_HOME", temp.path());
+
+        let config_dir = get_app_config_dir();
+        fs::create_dir_all(&config_dir).expect("create app config dir");
+        let legacy_path = config_dir.join("cc-switch.db");
+        fs::write(&legacy_path, b"legacy database").expect("write legacy db");
+
+        let db_path = prepare_app_database_path().expect("prepare db path");
+
+        assert_eq!(db_path, config_dir.join("cx-switch-cn.db"));
+        assert!(db_path.exists(), "new database path should exist");
+        assert!(!legacy_path.exists(), "legacy CX database filename should be moved away");
+        assert_eq!(fs::read(&db_path).expect("read migrated db"), b"legacy database");
+
+        match old_home {
+            Some(value) => std::env::set_var("CC_SWITCH_TEST_HOME", value),
+            None => std::env::remove_var("CC_SWITCH_TEST_HOME"),
+        }
     }
 
     #[test]
